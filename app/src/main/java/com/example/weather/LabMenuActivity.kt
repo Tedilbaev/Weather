@@ -18,6 +18,7 @@ class LabMenuActivity : AppCompatActivity() {
     companion object {
         private const val PREFS_NAME = "app_settings"
         private const val KEY_THEME = "theme_mode"
+        private const val KEY_LANGUAGE = "language"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -92,6 +93,10 @@ class LabMenuActivity : AppCompatActivity() {
             startActivity(Intent(this, com.example.weather.lab19.presentation.LoginActivity::class.java))
         }
 
+        findViewById<Button>(R.id.btnLab20).setOnClickListener {
+            startActivity(Intent(this, com.example.weather.app.presentation.AppLoginActivity::class.java))
+        }
+
         findViewById<ImageButton>(R.id.btnSettings).setOnClickListener { anchor ->
             showSettingsMenu(anchor)
         }
@@ -125,6 +130,7 @@ class LabMenuActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle(R.string.dialog_choose_language)
             .setItems(languages) { _, which ->
+                getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit { putString(KEY_LANGUAGE, codes[which]) }
                 val localeList = LocaleListCompat.forLanguageTags(codes[which])
                 AppCompatDelegate.setApplicationLocales(localeList)
             }

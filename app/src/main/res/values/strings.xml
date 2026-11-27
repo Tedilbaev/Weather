@@ -1,5 +1,23 @@
 <resources>
     <string name="app_name">Weather</string>
+    <string name="lab20_title">ЛР 20: Итоговое приложение «Погода»</string>
+    <string name="app_login_title">Погода</string>
+    <string name="app_register_title">Регистрация</string>
+    <string name="app_cities_title">Мои города</string>
+    <string name="app_details_title">Прогноз погоды</string>
+    <string name="app_settings_title">Настройки приложения</string>
+    <string name="app_refresh">Обновить погоду</string>
+    <string name="app_empty_cities">Список городов пуст. Добавьте город.</string>
+    <string name="app_add_city">Добавить город</string>
+    <string name="app_add_city_title">Новый город</string>
+    <string name="app_edit_city_title">Редактировать город</string>
+    <string name="app_edit_city">Изменить город</string>
+    <string name="app_map">Карта</string>
+    <string name="app_weather_summary">%1$s °C, %2$s</string>
+    <string name="app_weather_not_loaded">Погода пока не загружена</string>
+    <string name="app_weather_details">Температура: %1$s °C\nСостояние: %2$s\nВлажность: %3$d%%\nВетер: %4$s м/с</string>
+    <string name="app_update_weather">Обновить прогноз</string>
+    <string name="map_city_not_found">Город не найден: %1$s</string>
 
     <string name="login_title">Вход</string>
     <string name="hint_login">Логин</string>
@@ -119,6 +137,7 @@
     <string name="lab16_my_location">Моё местоположение</string>
     <string name="lab16_permission_denied">Нет доступа к геолокации</string>
     <string name="lab16_location_on">Геолокация включена</string>
+    <string name="lab16_city_not_found">Город не найден на карте</string>
     <string name="zoom_in">+</string>
     <string name="zoom_out">−</string>
 </resources>
