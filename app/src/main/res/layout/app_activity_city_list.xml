@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/app_cities_title" android:textSize="22sp" android:textStyle="bold" android:textColor="?android:attr/textColorPrimary" />
+        <Button android:id="@+id/btnAppSettings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menu_settings" android:textColor="@color/flag_blue" style="?android:attr/borderlessButtonStyle" />
+    </LinearLayout>
+    <Button android:id="@+id/btnAppRefresh" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_refresh" android:textColor="@color/white" android:background="@color/flag_blue" />
+    <ProgressBar android:id="@+id/progressAppWeather" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:visibility="gone" />
+    <TextView android:id="@+id/tvAppEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp" android:gravity="center" android:text="@string/app_empty_cities" android:visibility="gone" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvAppCities" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <Button android:id="@+id/btnAppAddCity" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_add_city" android:textColor="@color/white" android:background="@color/flag_blue" />
+</LinearLayout>

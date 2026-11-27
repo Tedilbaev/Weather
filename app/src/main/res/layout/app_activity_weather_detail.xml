@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+        <TextView android:id="@+id/tvAppDetailCity" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/flag_blue" />
+        <TextView android:id="@+id/tvAppDetailNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="?android:attr/textColorSecondary" />
+        <ProgressBar android:id="@+id/progressAppDetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:visibility="gone" />
+        <TextView android:id="@+id/tvAppDetailResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:textSize="20sp" />
+        <Button android:id="@+id/btnAppUpdateWeather" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_update_weather" android:textColor="@color/white" android:background="@color/flag_blue" android:layout_marginTop="20dp" />
+        <Button android:id="@+id/btnAppEditCity" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_edit_city" />
+        <Button android:id="@+id/btnAppCityMap" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_map" android:textColor="@color/white" android:background="@color/flag_red" />
+    </LinearLayout>
+</ScrollView>
