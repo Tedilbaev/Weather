@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.weather.R
 import com.example.weather.app.data.AppCity
 import com.example.weather.app.data.CityWeather
-import java.util.Locale
 
 class AppCityAdapter(private val click: (AppCity) -> Unit, private val longClick: (AppCity) -> Unit) : RecyclerView.Adapter<AppCityAdapter.Holder>() {
     private var cities = emptyList<AppCity>()
@@ -22,7 +21,10 @@ class AppCityAdapter(private val click: (AppCity) -> Unit, private val longClick
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val city = cities[position]
         holder.name.text = city.name
-        holder.summary.text = weather[city.id]?.let { holder.itemView.context.getString(R.string.app_weather_summary, String.format(Locale.getDefault(), "%.0f", it.temperature), it.description) } ?: holder.itemView.context.getString(R.string.app_weather_not_loaded)
+        holder.summary.text = weather[city.id]?.let {
+            val (tempValue, tempUnit) = AppPreferences.formatTemperature(holder.itemView.context, it.temperature)
+            holder.itemView.context.getString(R.string.app_weather_summary, tempValue + tempUnit, it.description)
+        } ?: holder.itemView.context.getString(R.string.app_weather_not_loaded)
         holder.note.text = city.note
         holder.note.visibility = if (city.note.isBlank()) View.GONE else View.VISIBLE
         holder.itemView.setOnClickListener { click(city) }

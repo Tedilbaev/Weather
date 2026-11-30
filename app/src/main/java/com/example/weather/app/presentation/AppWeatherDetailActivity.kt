@@ -17,7 +17,6 @@ import com.example.weather.app.data.AppCity
 import com.example.weather.app.data.AppCityRepository
 import com.example.weather.app.viewmodel.AppWeatherDetailViewModel
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 class AppWeatherDetailActivity : AppCompatActivity() {
     private val viewModel: AppWeatherDetailViewModel by viewModels()
@@ -40,7 +39,9 @@ class AppWeatherDetailActivity : AppCompatActivity() {
         viewModel.loading.observe(this) { findViewById<ProgressBar>(R.id.progressAppDetail).visibility = if (it) ProgressBar.VISIBLE else ProgressBar.GONE }
         viewModel.weather.observe(this) { weather ->
             findViewById<TextView>(R.id.tvAppDetailResult).text = weather?.let {
-                getString(R.string.app_weather_details, String.format(Locale.getDefault(), "%.1f", it.temperature), it.description, it.humidity, String.format(Locale.getDefault(), "%.1f", it.windSpeed))
+                val (tempValue, tempUnit) = AppPreferences.formatTemperature(this, it.temperature)
+                val (windValue, windUnit) = AppPreferences.formatWind(this, it.windSpeed)
+                getString(R.string.app_weather_details, tempValue, tempUnit, it.description, it.humidity, windValue, windUnit)
             } ?: getString(R.string.app_weather_not_loaded)
             if (weather == null && viewModel.loading.value == false) Toast.makeText(this, R.string.lab14_network_error, Toast.LENGTH_SHORT).show()
         }

@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/app_cities_title" android:textSize="22sp" android:textStyle="bold" android:textColor="?android:attr/textColorPrimary" />
-        <Button android:id="@+id/btnAppSettings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menu_settings" android:textColor="@color/flag_blue" style="?android:attr/borderlessButtonStyle" />
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/flag_blue" android:padding="20dp" android:paddingTop="24dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/app_cities_title" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/white" />
+                <Button android:id="@+id/btnAppSettings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menu_settings" android:textColor="@color/white" style="?android:attr/borderlessButtonStyle" />
+            </LinearLayout>
+            <Button android:id="@+id/btnAppRefresh" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_refresh" android:textColor="@color/flag_blue" android:background="@drawable/app_btn_white" android:layout_marginTop="8dp" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <TextView android:id="@+id/tvAppEmpty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="32dp" android:text="@string/app_empty_cities" android:textColor="?android:attr/textColorSecondary" android:visibility="gone" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvAppCities" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:padding="12dp" />
+            <ProgressBar android:id="@+id/progressAppWeather" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:visibility="gone" />
+        </FrameLayout>
     </LinearLayout>
-    <Button android:id="@+id/btnAppRefresh" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_refresh" android:textColor="@color/white" android:background="@color/flag_blue" />
-    <ProgressBar android:id="@+id/progressAppWeather" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:visibility="gone" />
-    <TextView android:id="@+id/tvAppEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp" android:gravity="center" android:text="@string/app_empty_cities" android:visibility="gone" />
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvAppCities" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
-    <Button android:id="@+id/btnAppAddCity" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_add_city" android:textColor="@color/white" android:background="@color/flag_blue" />
-</LinearLayout>
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fabAppAddCity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="20dp" android:contentDescription="@string/app_add_city" android:src="@android:drawable/ic_input_add" app:backgroundTint="@color/flag_red" app:tint="@color/white" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

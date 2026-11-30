@@ -34,7 +34,7 @@ class AppCityListActivity : AppCompatActivity() {
         title = getString(R.string.app_cities_title)
         adapter = AppCityAdapter(::openCity, ::confirmDelete)
         findViewById<RecyclerView>(R.id.rvAppCities).apply { layoutManager = LinearLayoutManager(this@AppCityListActivity); adapter = this@AppCityListActivity.adapter }
-        findViewById<Button>(R.id.btnAppAddCity).setOnClickListener { editCity(null) }
+        findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fabAppAddCity).setOnClickListener { editCity(null) }
         findViewById<Button>(R.id.btnAppRefresh).setOnClickListener { viewModel.refreshWeather() }
         findViewById<Button>(R.id.btnAppSettings).setOnClickListener { startActivity(Intent(this, AppSettingsActivity::class.java)) }
         viewModel.cities.observe(this) { render() }

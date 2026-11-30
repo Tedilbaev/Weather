@@ -14,10 +14,15 @@
     <string name="app_edit_city_title">Edit city</string>
     <string name="app_edit_city">Edit city</string>
     <string name="app_map">Map</string>
-    <string name="app_weather_summary">%1$s °C, %2$s</string>
+    <string name="app_weather_summary">%1$s, %2$s</string>
     <string name="app_weather_not_loaded">Weather has not been loaded</string>
-    <string name="app_weather_details">Temperature: %1$s °C\nCondition: %2$s\nHumidity: %3$d%%\nWind: %4$s m/s</string>
+    <string name="app_weather_details">Temperature: %1$s%2$s\nCondition: %3$s\nHumidity: %4$d%%\nWind: %5$s %6$s</string>
     <string name="app_update_weather">Refresh forecast</string>
+    <string name="app_units_title">Measurement units</string>
+    <string name="app_temp_celsius">°C</string>
+    <string name="app_temp_fahrenheit">°F</string>
+    <string name="app_wind_ms">m/s</string>
+    <string name="app_wind_mph">mph</string>
     <string name="map_city_not_found">City not found: %1$s</string>
 
     <string name="login_title">Login</string>

@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Защита модулей 4–5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2F8;
+  --border: #DDE4EE;
+  --text: #17202E;
+  --text-2: #5A6A85;
+  --accent: #0039A6;
+  --accent-soft: #EAF0FC;
+  --red: #C62B1D;
+  --red-soft: #FDF0EE;
+  --green: #1B7A45;
+  --green-soft: #EDF8F2;
+  --amber: #A6690A;
+  --amber-soft: #FDF6E7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101620;
+    --surface: #19212E;
+    --surface-2: #212C3D;
+    --border: #2C3A50;
+    --text: #EAF0F8;
+    --text-2: #93A6C0;
+    --accent: #5B8FE0;
+    --accent-soft: #1A2438;
+    --red: #E4706A;
+    --red-soft: #2A1613;
+    --green: #46B37A;
+    --green-soft: #10231A;
+    --amber: #D9A23C;
+    --amber-soft: #241E0C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101620;
+  --surface: #19212E;
+  --surface-2: #212C3D;
+  --border: #2C3A50;
+  --text: #EAF0F8;
+  --text-2: #93A6C0;
+  --accent: #5B8FE0;
+  --accent-soft: #1A2438;
+  --red: #E4706A;
+  --red-soft: #2A1613;
+  --green: #46B37A;
+  --green-soft: #10231A;
+  --amber: #D9A23C;
+  --amber-soft: #241E0C;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 0;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 0 72px; }
+.hero {
+  background: var(--accent);
+  color: #fff;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-bottom: 40px;
+  padding-block: 44px 38px;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 44px);
+}
+.hero-inner { max-width: 860px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.55rem, 4.4vw, 2.1rem); margin: 0 0 8px; line-height: 1.2; text-wrap: balance; }
+.hero p { margin: 0; color: #C9D8F5; font-size: 0.95rem; max-width: 60ch; }
+h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.25rem, 3.6vw, 1.55rem); margin: 48px 0 4px; line-height: 1.25; text-wrap: balance; }
+h2 .num { color: var(--accent); }
+h3 { font-size: 1.02rem; margin: 28px 0 6px; font-weight: 600; }
+p, li { font-size: 0.965rem; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 1.35em; }
+li { margin-bottom: 5px; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.87em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.section-lead { color: var(--text-2); margin: 0 0 20px; font-size: 0.95rem; max-width: 68ch; }
+.card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+.card h4 { margin: 0 0 6px; font-size: 0.99rem; font-weight: 650; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.note { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; font-size: 0.93rem; }
+.note strong { color: var(--accent); }
+.warn { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; font-size: 0.93rem; }
+.qa { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0; margin-bottom: 10px; overflow: hidden; }
+.qa summary { cursor: pointer; padding: 12px 16px; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: "?"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+.qa[open] summary { border-bottom: 1px solid var(--border); }
+.qa .answer { padding: 12px 16px 14px; font-size: 0.93rem; color: var(--text-2); }
+.qa .answer p:last-child { margin-bottom: 0; }
+.qa .answer strong { color: var(--text); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 18px; }
+.table-wrap { overflow-x: auto; margin-bottom: 18px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-2); border-bottom-width: 2px; }
+tbody tr:last-child td { border-bottom: none; }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 650; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: middle; }
+.tag-lab { background: var(--accent-soft); color: var(--accent); }
+.tag-app { background: var(--red-soft); color: var(--red); }
+.divider { height: 1px; background: var(--border); margin: 44px 0 0; }
+footer { margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 0.85rem; }
+@media (max-width: 480px) {
+  .hero { padding-block: 34px 28px; }
+  h2 { margin-top: 38px; }
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Защита: модули 4–5 и итоговое приложение</h1>
+    <p>Определения, которые спрашивают, привязка к вашему коду и вопросы, к которым стоит быть готовым. Модуль 4 — сеть, потоки, карты (ЛР 13–16). Модуль 5 — тесты, сборка, архитектура, проект (ЛР 17–20).</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<h2><span class="num">Модуль 4.</span> Сеть, многопоточность, карты</h2>
+<p class="section-lead">ЛР 13 — Retrofit, ЛР 14 — сетевые данные в RecyclerView, ЛР 15 — корутины и ProgressBar, ЛР 16 — карта и геолокация.</p>
+
+<h3>REST API и Retrofit</h3>
+<div class="card">
+  <h4>REST</h4>
+  <p>Архитектурный стиль для HTTP-сервисов. Ресурс адресуется URL, действие задаётся методом: <code>GET</code> — прочитать, <code>POST</code> — создать, <code>PUT/PATCH</code> — обновить, <code>DELETE</code> — удалить. Сервер не хранит состояние клиента между запросами (stateless), ответ обычно в JSON. В проекте это OpenWeatherMap: <code>GET /data/2.5/weather?q=Город&appid=КЛЮЧ</code>.</p>
+</div>
+<div class="card">
+  <h4>Retrofit</h4>
+  <p>HTTP-клиент для Android от Square. Вы описываете интерфейс с аннотациями, Retrofit сам генерирует реализацию. Под капотом — OkHttp. Ответ парсится в data-класс через конвертер (Gson/Moshi).</p>
+  <ul>
+    <li><code>@GET("data/2.5/weather")</code> — путь эндпоинта;</li>
+    <li><code>@Query("q")</code>, <code>@Path</code>, <code>@Header</code> — параметры запроса;</li>
+    <li><code>Call&lt;T&gt;</code> — синхронный <code>.execute()</code> или асинхронный <code>.enqueue()</code>.</li>
+  </ul>
+  <p>В вашем <code>RetrofitClient</code> настроены базовый URL и конвертер; ключ API берётся из <code>BuildConfig.OWM_API_KEY</code>, а не хардкодится в коде.</p>
+</div>
+<div class="card">
+  <h4>Почему ключ API не в репозитории</h4>
+  <p>Ключ в исходниках утекает вместе с APK и попадает в git-историю. Его кладут в <code>local.properties</code> или <code>gradle.properties</code>, а в <code>build.gradle</code> читают через <code>buildConfigField</code> — так он попадает в <code>BuildConfig</code>, но не в код и не в VCS. Ограничения бесплатного тарифа OWM — тоже аргумент: утёкший ключ быстро выжигают.</p>
+</div>
+
+<h3>Обработка ошибок сети</h3>
+<div class="card">
+  <h4>Что может пойти не так</h4>
+  <ul>
+    <li><strong>Нет соединения</strong> — <code>IOException</code>/<code>UnknownHostException</code>;</li>
+    <li><strong>HTTP-ошибка</strong> — <code>401</code> неверный ключ, <code>404</code> город не найден, <code>429</code> превышен лимит; проверяется через <code>response.isSuccessful</code> и <code>response.code()</code>;</li>
+    <li><strong>Пустое тело или битый JSON</strong> — <code>body() == null</code>, исключение конвертера;</li>
+    <li><strong>Таймаут</strong> — настраивается на OkHttp (<code>connectTimeout</code>, <code>readTimeout</code>).</li>
+  </ul>
+  <p>В приложении это обёрнуто в <code>Result&lt;CityWeather&gt;</code>: успех или ошибка возвращаются как значение, UI показывает Toast/текст и не падает.</p>
+</div>
+
+<h3>Многопоточность: главный поток и корутины</h3>
+<div class="card">
+  <h4>Почему нельзя в главном потоке</h4>
+  <p>UI-поток (main) обслуживает отрисовку и обработку ввода. Сетевой запрос там занимает секунды — кадры не рисуются, приложение «зависает», а через ~5 секунд система убивает его с ANR (Application Not Responding). Поэтому ввод-вывод уходит в фоновый поток.</p>
+</div>
+<div class="card">
+  <h4>Корутины (ЛР 15)</h4>
+  <p><code>suspend</code>-функция может приостановиться, не блокируя поток. <code>viewModelScope.launch { }</code> привязывает корутину к жизненному циклу ViewModel — при уничтожении ViewModel работа отменяется автоматически, утечки нет.</p>
+  <ul>
+    <li><code>Dispatchers.IO</code> — сеть и диск;</li>
+    <li><code>Dispatchers.Main</code> — обновление UI;</li>
+    <li><code>withContext(IO) { }</code> — переключить поток и вернуться обратно;</li>
+    <li><code>StateFlow/LiveData</code> — донести результат до UI.</li>
+  </ul>
+  <p>ProgressBar включается перед запросом и выключается в <code>finally</code> — так он гаснет и при ошибке.</p>
+</div>
+<div class="card">
+  <h4>AsyncTask, RxJava, корутины — в чём разница</h4>
+  <p><strong>AsyncTask</strong> устарел (deprecated в API 30): статические ссылки на Activity дают утечки, отмена и обработка ошибок неудобны. <strong>RxJava</strong> — реактивные потоки, мощно, но многословно для простых запросов. <strong>Корутины</strong> — читаемый последовательный код, структурная конкурентность, отмена по scope. В проекте выбран третий вариант.</p>
+</div>
+
+<h3>Карты и геолокация (ЛР 16)</h3>
+<div class="card">
+  <h4>MapKit и MapView</h4>
+  <p><code>MapKitFactory.initialize(this)</code> до <code>super.onCreate</code>; <code>mapView.onStart()/onStop()</code> синхронизируют карту с жизненным циклом Activity. Камера задаётся <code>CameraPosition(точка, зум, азимут, наклон)</code>.</p>
+</div>
+<div class="card">
+  <h4>Разрешения</h4>
+  <p>В манифесте — <code>ACCESS_FINE_LOCATION</code> и <code>ACCESS_COARSE_LOCATION</code>, но начиная с Android 6 запрос идёт в рантайме. Используется <code>registerForActivityResult(RequestMultiplePermissions())</code>: колбэк получает карту «разрешение → выдано/нет». Отказ обрабатывается сообщением, а не падением. Точное разрешение даёт GPS-точность, приблизительное — по сети.</p>
+</div>
+<div class="card">
+  <h4>UserLocationLayer и почему карта «не приближалась»</h4>
+  <p>Слой пользователя создаётся через <code>createUserLocationLayer(mapWindow)</code>. Координаты приходят асинхронно, поэтому подписка на <code>UserLocationObjectListener</code>: в <code>onObjectAdded</code>/<code>onObjectUpdated</code> берём <code>view.arrow.geometry</code> и двигаем камеру один раз (флаг <code>hasCenteredOnUser</code>). Проверка на <code>0,0</code> и <code>NaN</code> отсекает «пустые» координаты.</p>
+</div>
+<div class="card">
+  <h4>Геокодирование города</h4>
+  <p>Экран деталей передаёт имя города через <code>Intent.putExtra</code>. <code>Geocoder.getFromLocationName()</code> превращает имя в координаты — операция блокирующая, поэтому вызывается в <code>Dispatchers.IO</code>. Если город не найден, показывается Toast, а не пустая карта мира.</p>
+</div>
+
+<div class="divider"></div>
+<h2><span class="num">Модуль 5.</span> Тестирование, сборка, архитектура, проект</h2>
+<p class="section-lead">ЛР 17 — тесты и отладка, ЛР 18 — release и подпись, ЛР 19 — MVVM, ЛР 20 — итоговое приложение.</p>
+
+<h3>Виды тестирования</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Вид</th><th>Что проверяет</th><th>Скорость</th><th>В проекте</th></tr></thead>
+<tbody>
+<tr><td><strong>Модульное</strong> (unit)</td><td>Один метод или класс в изоляции, без Android и сети</td><td>Миллисекунды</td><td><code>LoginValidatorTest</code> — 4 теста на JUnit</td></tr>
+<tr><td><strong>Интеграционное</strong></td><td>Совместную работу нескольких компонентов: экран + ViewModel, ViewModel + репозиторий, база + запрос</td><td>Секунды</td><td>MVVM-связка: ViewModel читает <code>AppCityRepository</code> и отдаёт state</td></tr>
+<tr><td><strong>UI</strong> (инструментальное)</td><td>Реальный интерфейс на устройстве/эмуляторе: нажали кнопку — проверили текст</td><td>Десятки секунд</td><td>Espresso-тест на экран входа (ЛР 17)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+  <h4>Что такое интеграционное тестирование</h4>
+  <p>Проверка того, что несколько модулей вместе работают правильно: по отдельности каждый протестирован, а «стык» между ними — нет. Классический пример для вашего приложения: <code>AppWeatherDetailViewModel</code> вызывает <code>AppWeatherRepository.load()</code>, получает <code>Result&lt;CityWeather&gt;</code> и публикует его в LiveData — тест проверяет всю цепочку, а не только конвертацию температуры.</p>
+  <p>Зачем нужно: ошибки чаще всего живут именно на границах — неверный формат данных, не тот поток, забытая обработка <code>Result.failure</code>. Unit-тест такое не поймает, потому что он видит один класс.</p>
+  <p>Чем отличается от unit: unit проверяет изолированную единицу и быстрый, интеграционный собирает реальные зависимости (БД, Retrofit с mock-сервером) и медленнее. Чем отличается от UI: интеграционный не трогает экран и не требует эмулятора.</p>
+</div>
+<div class="card">
+  <h4>JUnit и Espresso</h4>
+  <p><strong>JUnit</strong> — фреймворк модульных тестов: <code>@Test</code> на методе, <code>@Before</code>/<code>@After</code> для подготовки, утверждения <code>assertEquals</code>, <code>assertTrue</code>, <code>assertNull</code>. Лежит в <code>src/test</code>, выполняется на JVM.</p>
+  <p><strong>Espresso</strong> — UI-тесты: <code>onView(withId(R.id.btnAppLogin)).perform(click())</code>, затем <code>onView(withId(R.id.tvAppAuthResult)).check(matches(withText(...)))</code>. Лежит в <code>src/androidTest</code>, работает на устройстве.</p>
+  <p>Правило теста: одно поведение на тест, независимость от порядка запуска, без реальной сети (иначе тест «мигает»).</p>
+</div>
+
+<h3>Сборка и подпись (ЛР 18)</h3>
+<div class="card">
+  <h4>APK и AAB — в чём разница</h4>
+  <p><strong>APK</strong> (Android Package) — готовый к установке архив: код в DEX, ресурсы, манифест, подпись. Его ставят на устройство напрямую (<code>adb install</code>) и раздают файлом.</p>
+  <p><strong>AAB</strong> (Android App Bundle) — формат загрузки в Google Play. Содержит код и ресурсы в исходном виде, а конкретный APK под устройство (плотность экрана, архитектура, язык) генерирует Play по требованию. Итоговый APK получается меньше, потому что в него не попадают чужие ресурсы. Напрямую установить AAB нельзя — только через Play или <code>bundletool</code>.</p>
+</div>
+<div class="card">
+  <h4>Debug и release</h4>
+  <p><strong>Debug</strong> — <code>debuggable true</code>, подписан отладочным ключом, без минификации, ставится поверх предыдущей версии. <strong>Release</strong> — <code>debuggable false</code>, подписан вашим keystore, включает <code>minifyEnabled</code> и <code>shrinkResources</code>. Собираются командами <code>assembleDebug</code> / <code>assembleRelease</code> и <code>bundleRelease</code> для AAB.</p>
+</div>
+<div class="card">
+  <h4>Keystore и подпись</h4>
+  <p>Keystore — файл с приватным ключом и сертификатом. Подпись подтверждает авторство и целостность APK: система не установит обновление, подписанное другим ключом. Ключ хранится вне репозитория, пароли — в переменных окружения или <code>keystore.properties</code> (и он в <code>.gitignore</code>). Потеря ключа означает невозможность обновить приложение в Play — только публикация под новым именем пакета.</p>
+  <p>Схемы подписи: v1 (JAR), v2 (весь APK целиком), v3 (ротация ключей). Сейчас подписывают v2+, это быстрее и надёжнее.</p>
+</div>
+<div class="card">
+  <h4>Уменьшение размера и ProGuard/R8</h4>
+  <p><code>minifyEnabled true</code> запускает R8: удаляет неиспользуемый код и переименовывает классы (обфускация). <code>shrinkResources true</code> убирает ресурсы, на которые не осталось ссылок. Важно: при обфускации нужно сохранять правила для Gson/Retrofit-моделей и MapKit через <code>proguard-rules.pro</code>, иначе поля <code>@SerializedName</code> и reflection ломаются в release, хотя в debug всё работает.</p>
+</div>
+
+<h3>Архитектура MVVM (ЛР 19)</h3>
+<div class="card">
+  <h4>Слои</h4>
+  <ul>
+    <li><strong>Presentation</strong> — Activity, адаптер, layout: только показывают состояние и передают действия пользователя;</li>
+    <li><strong>ViewModel</strong> — держит состояние экрана, переживает поворот, не знает про View;</li>
+    <li><strong>Data</strong> — репозитории и источники: SQLite, Retrofit, SharedPreferences.</li>
+  </ul>
+  <p>Поток данных односторонний: UI вызывает ViewModel → ViewModel просит данные у репозитория → результат уходит в LiveData → Activity перерисовывается.</p>
+</div>
+<div class="card">
+  <h4>Зачем ViewModel</h4>
+  <p>Она живёт дольше Activity при пересоздании (поворот экрана) — данные и запущенные запросы не теряются. Через <code>viewModelScope</code> корутины отменяются вместе с ViewModel, утечек нет. Тестировать её можно без UI — это и есть выигрыш архитектуры.</p>
+</div>
+<div class="card">
+  <h4>LiveData и StateFlow</h4>
+  <p><strong>LiveData</strong> — наблюдаемая ячейка данных, учитывает жизненный цикл: не отдаёт значения остановленной Activity. <strong>StateFlow</strong> — из корутин, всегда имеет текущее значение, требует <code>repeatOnLifecycle</code> в UI. В проекте используется LiveData, этого достаточно для учебного масштаба.</p>
+</div>
+<div class="card">
+  <h4>MVC против MVVM</h4>
+  <p>В MVC (классический Android) Activity — и контроллер, и «вью»: логика, UI и данные в одном файле, класс разрастается и плохо тестируется. В MVVM Activity только связывает layout с ViewModel, логика отделена и покрывается тестами.</p>
+</div>
+<div class="card">
+  <h4>Почему это не чистая архитектура</h4>
+  <p>Полноценная Clean Architecture добавляет domain-слой с use case-классами и инверсию зависимостей через интерфейсы. В проекте три слоя без domain — честный MVVM, достаточный для размера приложения. На вопрос «почему нет use case» ответ: их роль пока выполняют ViewModel и репозитории.</p>
+</div>
+
+<h3>Итоговое приложение (ЛР 20)</h3>
+<p class="section-lead">Пакет <code>app</code> — погодное приложение с авторизацией, списком городов, прогнозом и картой.</p>
+<div class="card">
+  <h4>Что реализовано</h4>
+  <ul>
+    <li><strong>Экраны:</strong> вход, регистрация, список городов, детали погоды, настройки, карта;</li>
+    <li><strong>Данные:</strong> SQLite — пользователи и их города, изоляция данных по <code>user_id</code>;</li>
+    <li><strong>Сеть:</strong> Retrofit + OpenWeatherMap, ключ через <code>BuildConfig</code>;</li>
+    <li><strong>Архитектура:</strong> Activity → ViewModel → Repository → БД/сеть;</li>
+    <li><strong>Список:</strong> RecyclerView с карточками, коротким прогнозом и удалением по долгому нажатию;</li>
+    <li><strong>Карта:</strong> MapKit, своё местоположение и карта выбранного города;</li>
+    <li><strong>Настройки:</strong> тема (светлая/тёмная/системная), язык (RU/EN), единицы измерения (°C/°F, м/с/миль-ч);</li>
+    <li><strong>Локализация:</strong> строки в <code>values</code> и <code>values-en</code>.</li>
+  </ul>
+</div>
+<div class="card">
+  <h4>Как связаны лабораторные</h4>
+  <p>Каждая часть проекта — это освоенная лаба: layout и события (ЛР 2–3), ресурсы (4), RecyclerView (5), Intent (6), меню и диалоги (8), SharedPreferences (9), SQLite (11–12), Retrofit (13–14), корутины (15), карта (16), тесты (17), сборка (18), MVVM (19). Итоговое приложение — их сборка в один продукт.</p>
+</div>
+<div class="card">
+  <h4>Авторизация: как хранятся пароли</h4>
+  <p>Учебная реализация хранит логин и пароль в SQLite и сравнивает напрямую. В продакшене так нельзя: хранят хеш с солью (bcrypt, Argon2) или делегируют вход серверу с токеном. Сессия не сохраняется между запусками — при следующем запуске нужен повторный вход. Стоит знать эти ограничения и называть их самому.</p>
+</div>
+
+<div class="divider"></div>
+<h2>Вопросы, которые могут задать</h2>
+<p class="section-lead">Нажмите на вопрос, чтобы раскрыть ответ.</p>
+
+<h3>Модуль 4</h3>
+<details class="qa"><summary>Почему сетевой запрос нельзя выполнять в главном потоке?</summary>
+<div class="answer"><p>Он заблокирует отрисовку и обработку ввода: приложение зависнет, а через ~5 секунд система выдаст ANR и закроет его. Ввод-вывод всегда уходит в фоновый поток — у вас через <code>Dispatchers.IO</code> в корутине.</p></div></details>
+
+<details class="qa"><summary>Чем Retrofit лучше ручного HttpURLConnection?</summary>
+<div class="answer"><p>Декларативный интерфейс вместо ручной сборки URL и разбора потока, автоматический парсинг JSON в data-класс, встроенные таймауты и пул соединений (через OkHttp), перехватчики для заголовков и логов. Меньше кода — меньше ошибок.</p></div></details>
+
+<details class="qa"><summary>Что делает withContext(Dispatchers.IO)?</summary>
+<div class="answer"><p>Переключает выполнение на пул потоков для блокирующих операций (сеть, диск) и возвращает результат обратно в исходный контекст. UI при этом не блокируется, а код остаётся линейным.</p></div></details>
+
+<details class="qa"><summary>Что будет, если не отменить корутину при уходе с экрана?</summary>
+<div class="answer"><p>Она продолжит работу и может обратиться к уничтоженной Activity — утечка памяти и падение. <code>viewModelScope</code> отменяет корутины автоматически при уничтожении ViewModel, поэтому запрос прерывается вместе с экраном.</p></div></details>
+
+<details class="qa"><summary>Почему карта не центрировалась сразу?</summary>
+<div class="answer"><p>Координаты от <code>UserLocationLayer</code> приходят асинхронно, уже после <code>onCreate</code>. Если двигать камеру сразу, координат ещё нет. Поэтому подписываемся на <code>UserLocationObjectListener</code> и центрируем при первом событии добавления или обновления, защищаясь флагом от повторных перемещений.</p></div></details>
+
+<details class="qa"><summary>Откуда берётся местоположение: GPS или сеть?</summary>
+<div class="answer"><p>Зависит от разрешения. <code>ACCESS_FINE_LOCATION</code> — точное, в том числе GPS; <code>ACCESS_COARSE_LOCATION</code> — приблизительное по вышкам и Wi-Fi. Система сама выбирает доступный источник, MapKit лишь отображает то, что отдал провайдер.</p></div></details>
+
+<h3>Модуль 5</h3>
+<details class="qa"><summary>Что такое интеграционное тестирование?</summary>
+<div class="answer"><p>Проверка совместной работы нескольких компонентов — стыков между ними, а не каждого по отдельности. Например: ViewModel вызывает репозиторий, получает <code>Result</code> и публикует состояние. Ловит ошибки несовместимости: неверные поля, забытую обработку ошибки, не тот поток. Медленнее unit-теста, но не требует устройства, в отличие от UI-теста.</p></div></details>
+
+<details class="qa"><summary>Чем unit-тест отличается от UI-теста?</summary>
+<div class="answer"><p>Unit проверяет изолированный класс на JVM за миллисекунды, без Android и эмулятора. UI-тест (Espresso) запускает реальный интерфейс на устройстве: нажимает кнопки, проверяет текст, занимает десятки секунд. Unit-тестов должно быть много, UI-тестов — немного, на ключевые сценарии.</p></div></details>
+
+<details class="qa"><summary>Чем APK отличается от AAB?</summary>
+<div class="answer"><p>APK — готовый к установке пакет со всем внутри. AAB — формат для загрузки в Google Play: из него Play генерирует APK под конкретное устройство, отбрасывая чужие ресурсы, поэтому установка получается меньше. AAB нельзя поставить напрямую на телефон.</p></div></details>
+
+<details class="qa"><summary>Зачем нужна подпись приложения?</summary>
+<div class="answer"><p>Она подтверждает авторство и целостность: система проверяет, что APK не изменён и выпущен тем же ключом, что и предыдущая версия. Поэтому обновление с другим ключом не установится. Ключ хранится вне репозитория, иначе любой сможет выпустить «ваше» обновление.</p></div></details>
+
+<details class="qa"><summary>Почему в release может сломаться то, что работало в debug?</summary>
+<div class="answer"><p>Из-за R8: он удаляет «неиспользуемый» код и переименовывает классы. Поля моделей для Gson и классы, работающие через reflection, теряют имена — парсинг падает. Решение — правила в <code>proguard-rules.pro</code> (<code>@Keep</code>, <code>@SerializedName</code>), и обязательно проверять release-сборку, а не только debug.</p></div></details>
+
+<details class="qa"><summary>Зачем нужна ViewModel, если можно хранить данные в Activity?</summary>
+<div class="answer"><p>Activity пересоздаётся при повороте экрана — поля теряются, а запросы перезапускаются. ViewModel переживает пересоздание, хранит состояние и отменяет свою работу вместе со своим жизненным циклом. Плюс её можно тестировать без UI.</p></div></details>
+
+<details class="qa"><summary>Что такое односторонний поток данных?</summary>
+<div class="answer"><p>Данные идут в одну сторону: UI отправляет событие во ViewModel, та меняет состояние, UI перерисовывается от состояния. Единственный источник истины — состояние во ViewModel, экран ничего не хранит у себя. Так поведение предсказуемо и воспроизводимо.</p></div></details>
+
+<details class="qa"><summary>Что бы вы улучшили в своём приложении?</summary>
+<div class="answer"><p>Хеширование паролей и сохранение сессии, кеширование прогноза в БД для работы без сети, <code>StateFlow</code> вместо LiveData, domain-слой с use case, интеграционные тесты на сценарий «добавил город → загрузился прогноз», вынос ключа в защищённое хранилище.</p></div></details>
+
+<div class="divider"></div>
+<h2>Шпаргалка: термины в одну строку</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Термин</th><th>Определение</th></tr></thead>
+<tbody>
+<tr><td>REST</td><td>Стиль HTTP-API: ресурс = URL, действие = метод GET/POST/PUT/DELETE, состояние не хранится на сервере</td></tr>
+<tr><td>Retrofit</td><td>HTTP-клиент: интерфейс с аннотациями, JSON парсится в data-класс автоматически</td></tr>
+<tr><td>OkHttp</td><td>Сетевой движок под Retrofit: соединения, таймауты, перехватчики</td></tr>
+<tr><td>JSON</td><td>Текстовый формат обмена данными: объекты, массивы, строки, числа</td></tr>
+<tr><td>ANR</td><td>Приложение не отвечает: главный поток заблокирован дольше ~5 секунд</td></tr>
+<tr><td>Корутина</td><td>Легковесный поток: может приостановиться, не блокируя поток ОС</td></tr>
+<tr><td>suspend</td><td>Модификатор функции, которую можно приостановить из корутины</td></tr>
+<tr><td>Диспетчер</td><td>Указывает, в каком пуле потоков работает корутина (Main, IO, Default)</td></tr>
+<tr><td>viewModelScope</td><td>Scope корутин, живущий столько же, сколько ViewModel</td></tr>
+<tr><td>ProgressBar</td><td>Индикатор загрузки; включается на время запроса, гасится в finally</td></tr>
+<tr><td>MapKit</td><td>SDK Яндекс.Карт для Android: карта, камера, слои, геолокация</td></tr>
+<tr><td>CameraPosition</td><td>Положение камеры: точка, зум, азимут (поворот), наклон</td></tr>
+<tr><td>UserLocationLayer</td><td>Слой с меткой пользователя; координаты приходят асинхронно</td></tr>
+<tr><td>Геокодирование</td><td>Имя места → координаты (прямое) или наоборот (обратное)</td></tr>
+<tr><td>Runtime permission</td><td>Разрешение, запрашиваемое в момент работы, а не при установке</td></tr>
+<tr><td>Unit-тест</td><td>Проверка одного класса в изоляции на JVM, миллисекунды</td></tr>
+<tr><td>Интеграционный тест</td><td>Проверка совместной работы нескольких компонентов и их стыков</td></tr>
+<tr><td>UI-тест</td><td>Проверка интерфейса на устройстве: Espresso нажимает и сверяет</td></tr>
+<tr><td>JUnit</td><td>Фреймворк тестов: @Test, утверждения, @Before/@After</td></tr>
+<tr><td>Espresso</td><td>Фреймворк UI-тестов: onView().perform(click()).check(matches())</td></tr>
+<tr><td>Мок</td><td>Подменный объект, имитирующий зависимость в тесте</td></tr>
+<tr><td>APK</td><td>Устанавливаемый пакет: DEX-код, ресурсы, манифест, подпись</td></tr>
+<tr><td>AAB</td><td>Bundle для Play: APK под устройство генерирует магазин</td></tr>
+<tr><td>Keystore</td><td>Файл с приватным ключом и сертификатом для подписи</td></tr>
+<tr><td>R8 / ProGuard</td><td>Минификация, обфускация и удаление неиспользуемого кода</td></tr>
+<tr><td>shrinkResources</td><td>Удаление ресурсов, на которые не осталось ссылок</td></tr>
+<tr><td>MVVM</td><td>Архитектура: View ↔ ViewModel ↔ Model, состояние в ViewModel</td></tr>
+<tr><td>LiveData</td><td>Наблюдаемые данные с учётом жизненного цикла</td></tr>
+<tr><td>StateFlow</td><td>Поток состояния из корутин, всегда с текущим значением</td></tr>
+<tr><td>Repository</td><td>Слой данных: единая точка доступа к БД и сети</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<strong>Три темы, где чаще всего ловят:</strong> зачем нужен фоновый поток и что такое ANR; чем APK отличается от AAB и зачем подпись; что именно проверяет интеграционный тест и чем он не является unit-тестом.
+</div>
+
+<footer>
+Файл для подготовки к обсуждению модулей 4–5 и итогового приложения. Материал соответствует лабораторным 13–20 и коду пакета <code>app</code> этого проекта.
+</footer>
+</div>
+</body>
+</html>

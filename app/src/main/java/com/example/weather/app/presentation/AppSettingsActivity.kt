@@ -16,6 +16,22 @@ class AppSettingsActivity : AppCompatActivity() {
         title = getString(R.string.app_settings_title)
         findViewById<Button>(R.id.btnSettingsTheme).setOnClickListener { chooseTheme() }
         findViewById<Button>(R.id.btnSettingsLanguage).setOnClickListener { chooseLanguage() }
+        findViewById<Button>(R.id.btnSettingsUnits).setOnClickListener { chooseUnits() }
+    }
+    private fun chooseUnits() {
+        val items = arrayOf(
+            getString(R.string.app_temp_celsius) + " / " + getString(R.string.app_wind_ms),
+            getString(R.string.app_temp_fahrenheit) + " / " + getString(R.string.app_wind_mph)
+        )
+        AlertDialog.Builder(this).setTitle(R.string.app_units_title).setItems(items) { _, index ->
+            if (index == 0) {
+                AppPreferences.setTemperatureUnit(this, "celsius")
+                AppPreferences.setWindSpeedUnit(this, "ms")
+            } else {
+                AppPreferences.setTemperatureUnit(this, "fahrenheit")
+                AppPreferences.setWindSpeedUnit(this, "mph")
+            }
+        }.show()
     }
     private fun chooseTheme() {
         val labels = arrayOf(getString(R.string.theme_light), getString(R.string.theme_dark), getString(R.string.theme_system))

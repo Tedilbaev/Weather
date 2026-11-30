@@ -13,10 +13,15 @@
     <string name="app_edit_city_title">Редактировать город</string>
     <string name="app_edit_city">Изменить город</string>
     <string name="app_map">Карта</string>
-    <string name="app_weather_summary">%1$s °C, %2$s</string>
+    <string name="app_weather_summary">%1$s, %2$s</string>
     <string name="app_weather_not_loaded">Погода пока не загружена</string>
-    <string name="app_weather_details">Температура: %1$s °C\nСостояние: %2$s\nВлажность: %3$d%%\nВетер: %4$s м/с</string>
+    <string name="app_weather_details">Температура: %1$s%2$s\nСостояние: %3$s\nВлажность: %4$d%%\nВетер: %5$s %6$s</string>
     <string name="app_update_weather">Обновить прогноз</string>
+    <string name="app_units_title">Единицы измерения</string>
+    <string name="app_temp_celsius">°C</string>
+    <string name="app_temp_fahrenheit">°F</string>
+    <string name="app_wind_ms">м/с</string>
+    <string name="app_wind_mph">миль/ч</string>
     <string name="map_city_not_found">Город не найден: %1$s</string>
 
     <string name="login_title">Вход</string>

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/app_flag_band">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_settings_title" android:textSize="22sp" android:textStyle="bold" android:textColor="?android:attr/textColorPrimary" />
-        <Button android:id="@+id/btnSettingsTheme" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/menu_theme" android:textColor="@color/white" android:background="@color/flag_blue" android:layout_marginTop="20dp" />
-        <Button android:id="@+id/btnSettingsLanguage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/menu_language" android:textColor="@color/white" android:background="@color/flag_red" android:layout_marginTop="8dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_settings_title" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/flag_blue" />
+        <Button android:id="@+id/btnSettingsTheme" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/menu_theme" android:textColor="@color/white" android:background="@drawable/app_btn_blue" android:layout_marginTop="20dp" />
+        <Button android:id="@+id/btnSettingsLanguage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/menu_language" android:textColor="@color/white" android:background="@drawable/app_btn_blue" android:layout_marginTop="10dp" />
+        <Button android:id="@+id/btnSettingsUnits" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_units_title" android:textColor="@color/white" android:background="@drawable/app_btn_red" android:layout_marginTop="10dp" />
     </LinearLayout>
 </ScrollView>
