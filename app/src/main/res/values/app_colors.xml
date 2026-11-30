@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_page_background">#F7F9FC</color>
+    <color name="app_surface">#FFFFFF</color>
+    <color name="app_text">#172033</color>
+    <color name="app_text_muted">#68738A</color>
+    <color name="app_outline">#DCE2EC</color>
+    <color name="app_secondary_button">#FFFFFF</color>
+    <color name="app_secondary_button_text">#0039A6</color>
+    <color name="app_on_blue_muted">#D7E0F5</color>
+</resources>

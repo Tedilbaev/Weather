@@ -76,7 +76,7 @@ class AppCityListViewModel(application: Application, userId: Long) : AndroidView
     }
 
     private val citiesRepo = AppCityRepository(application, userId)
-    private val weatherRepo = AppWeatherRepository()
+    private val weatherRepo = AppWeatherRepository(application)
     private val _cities = MutableLiveData<List<AppCity>>(emptyList())
     private val _weather = MutableLiveData<Map<Long, CityWeather>>(emptyMap())
     private val _loading = MutableLiveData(false)
@@ -133,7 +133,7 @@ class AppCityListViewModel(application: Application, userId: Long) : AndroidView
 }
 
 class AppWeatherDetailViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = AppWeatherRepository()
+    private val repository = AppWeatherRepository(application)
     private val _weather = MutableLiveData<CityWeather?>()
     private val _loading = MutableLiveData(false)
     val weather: LiveData<CityWeather?> = _weather

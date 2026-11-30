@@ -3,6 +3,7 @@ package com.example.weather.app.data
 import android.content.Context
 import com.example.weather.BuildConfig
 import com.example.weather.lab11.WeatherDbHelper
+import com.example.weather.app.presentation.AppPreferences
 import com.example.weather.lab13.OwmResponse
 import com.example.weather.lab13.RetrofitClient
 import kotlinx.coroutines.Dispatchers
@@ -46,16 +47,17 @@ class AppCityRepository(context: Context, private val userId: Long) : AutoClosea
     override fun close() = db.close()
 }
 
-class AppWeatherRepository {
+class AppWeatherRepository(private val context: Context) {
     suspend fun load(city: AppCity): Result<CityWeather> = withContext(Dispatchers.IO) {
         if (BuildConfig.OWM_API_KEY.isBlank()) {
             return@withContext Result.failure(IllegalStateException("OWM_API_KEY is not configured"))
         }
         runCatching {
-            val response = RetrofitClient.api.getWeather(city.name, BuildConfig.OWM_API_KEY).execute()
+            val language = AppPreferences.apiLanguage(context)
+            val response = RetrofitClient.api.getWeather(city.name, BuildConfig.OWM_API_KEY, lang = language).execute()
             if (!response.isSuccessful) error("HTTP ${response.code()}")
             val body = response.body() ?: error("Empty response")
-            CityWeather(city.id, body.name, body.main.temp, body.weather.firstOrNull()?.description.orEmpty(), body.main.humidity, body.wind.speed)
+            CityWeather(city.id, body.name.ifBlank { city.name }, body.main.temp, body.weather.firstOrNull()?.description.orEmpty(), body.main.humidity, body.wind.speed)
         }
     }
 }

@@ -42,6 +42,14 @@ object AppPreferences {
         }
     }
 
+    fun apiLanguage(context: Context): String {
+        val saved = prefs(context).getString(KEY_LANGUAGE, null)
+        return when (saved ?: java.util.Locale.getDefault().language) {
+            "en" -> "en"
+            else -> "ru"
+        }
+    }
+
     fun apply(context: Context) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val mode = prefs.getInt(KEY_THEME, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)

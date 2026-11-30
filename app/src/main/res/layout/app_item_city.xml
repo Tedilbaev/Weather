@@ -3,7 +3,7 @@
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="vertical" android:background="@drawable/app_card_stripe"
     android:padding="16dp" android:layout_marginBottom="10dp" android:foreground="?attr/selectableItemBackground">
-    <TextView android:id="@+id/tvAppCityName" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/flag_blue_dark" android:paddingStart="6dp" />
+    <TextView android:id="@+id/tvAppCityName" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/app_text" android:paddingStart="6dp" />
     <TextView android:id="@+id/tvAppCitySummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="15sp" android:textColor="@color/flag_red" android:paddingStart="6dp" />
-    <TextView android:id="@+id/tvAppCityNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="14sp" android:textColor="?android:attr/textColorSecondary" android:paddingStart="6dp" />
+    <TextView android:id="@+id/tvAppCityNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="14sp" android:textColor="@color/app_text_muted" android:paddingStart="6dp" />
 </LinearLayout>
