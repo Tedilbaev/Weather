@@ -37,15 +37,37 @@ class AppWeatherDetailActivity : AppCompatActivity() {
             startActivity(Intent(this, com.example.weather.lab16.MapActivity::class.java).putExtra(com.example.weather.lab16.MapActivity.EXTRA_CITY_NAME, city.name))
         }
         viewModel.loading.observe(this) { findViewById<ProgressBar>(R.id.progressAppDetail).visibility = if (it) ProgressBar.VISIBLE else ProgressBar.GONE }
+        val forecastAdapter = AppForecastAdapter { day ->
+            startActivity(Intent(this, AppHourlyForecastActivity::class.java).apply {
+                putExtra(AppHourlyForecastActivity.EXTRA_CITY_NAME, city.name)
+                putExtra(AppHourlyForecastActivity.EXTRA_DAY_START, day.dateMillis)
+            })
+        }
+        val forecastList = findViewById<androidx.recyclerview.widget.RecyclerView>(R.id.rvAppForecast)
+        forecastList.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
+        forecastList.adapter = forecastAdapter
+        viewModel.forecast.observe(this) { forecastAdapter.submit(it) }
         viewModel.weather.observe(this) { weather ->
             findViewById<TextView>(R.id.tvAppDetailResult).text = weather?.let {
                 val (tempValue, tempUnit) = AppPreferences.formatTemperature(this, it.temperature)
                 val (windValue, windUnit) = AppPreferences.formatWind(this, it.windSpeed)
-                getString(R.string.app_weather_details, tempValue, tempUnit, it.description, it.humidity, windValue, windUnit)
+                val icon = weatherIcon(it.icon)
+                getString(R.string.app_weather_details, icon, tempValue, tempUnit, it.description, it.humidity, windValue, windUnit)
             } ?: getString(R.string.app_weather_not_loaded)
             if (weather == null && viewModel.loading.value == false) Toast.makeText(this, R.string.lab14_network_error, Toast.LENGTH_SHORT).show()
         }
         viewModel.load(city)
+    }
+
+    private fun weatherIcon(code: String): String = when {
+        code.startsWith("01") -> "☀️"
+        code.startsWith("02") -> "🌤️"
+        code.startsWith("03") || code.startsWith("04") -> "☁️"
+        code.startsWith("09") || code.startsWith("10") -> "🌧️"
+        code.startsWith("11") -> "⛈️"
+        code.startsWith("13") -> "❄️"
+        code.startsWith("50") -> "🌫️"
+        else -> "🌡️"
     }
     private fun showEdit() {
         val content = LayoutInflater.from(this).inflate(R.layout.app_dialog_city, null)

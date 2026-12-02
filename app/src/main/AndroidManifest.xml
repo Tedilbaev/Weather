@@ -43,6 +43,7 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".app.presentation.AppCityListActivity" android:exported="false" android:label="@string/app_cities_title" />
         <activity android:name=".app.presentation.AppWeatherDetailActivity" android:exported="false" android:label="@string/app_details_title" />
+        <activity android:name=".app.presentation.AppHourlyForecastActivity" android:exported="false" android:label="@string/app_hourly_title" />
         <activity android:name=".app.presentation.AppSettingsActivity" android:exported="false" android:label="@string/app_settings_title" />
 
         <activity

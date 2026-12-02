@@ -23,7 +23,17 @@ class AppCityAdapter(private val click: (AppCity) -> Unit, private val longClick
         holder.name.text = city.name
         holder.summary.text = weather[city.id]?.let {
             val (tempValue, tempUnit) = AppPreferences.formatTemperature(holder.itemView.context, it.temperature)
-            holder.itemView.context.getString(R.string.app_weather_summary, tempValue + tempUnit, it.description)
+            val icon = when {
+                it.icon.startsWith("01") -> "☀️"
+                it.icon.startsWith("02") -> "🌤️"
+                it.icon.startsWith("03") || it.icon.startsWith("04") -> "☁️"
+                it.icon.startsWith("09") || it.icon.startsWith("10") -> "🌧️"
+                it.icon.startsWith("11") -> "⛈️"
+                it.icon.startsWith("13") -> "❄️"
+                it.icon.startsWith("50") -> "🌫️"
+                else -> "🌡️"
+            }
+            holder.itemView.context.getString(R.string.app_weather_summary, "$icon $tempValue$tempUnit", it.description)
         } ?: holder.itemView.context.getString(R.string.app_weather_not_loaded)
         holder.note.text = city.note
         holder.note.visibility = if (city.note.isBlank()) View.GONE else View.VISIBLE

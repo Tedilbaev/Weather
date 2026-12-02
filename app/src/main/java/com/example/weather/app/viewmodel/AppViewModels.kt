@@ -13,6 +13,8 @@ import com.example.weather.app.data.AppCity
 import com.example.weather.app.data.AppCityRepository
 import com.example.weather.app.data.AppWeatherRepository
 import com.example.weather.app.data.CityWeather
+import com.example.weather.app.data.DailyForecast
+import com.example.weather.app.data.HourlyForecast
 import kotlinx.coroutines.launch
 
 sealed interface AppAuthState {
@@ -135,15 +137,40 @@ class AppCityListViewModel(application: Application, userId: Long) : AndroidView
 class AppWeatherDetailViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = AppWeatherRepository(application)
     private val _weather = MutableLiveData<CityWeather?>()
+    private val _forecast = MutableLiveData<List<DailyForecast>>(emptyList())
     private val _loading = MutableLiveData(false)
     val weather: LiveData<CityWeather?> = _weather
+    val forecast: LiveData<List<DailyForecast>> = _forecast
     val loading: LiveData<Boolean> = _loading
 
     fun load(city: AppCity) {
         viewModelScope.launch {
             _loading.value = true
             _weather.value = repository.load(city).getOrNull()
+            _forecast.value = repository.loadForecast(city).getOrNull().orEmpty()
             _loading.value = false
         }
     }
+}
+
+class AppHourlyViewModel(application: Application) : AndroidViewModel(application) {
+    private val repository = AppWeatherRepository(application)
+    private val _hours = MutableLiveData<List<HourlyForecast>>(emptyList())
+    private val _loading = MutableLiveData(false)
+    private val _error = MutableLiveData<Int?>()
+    val hours: LiveData<List<HourlyForecast>> = _hours
+    val loading: LiveData<Boolean> = _loading
+    val error: LiveData<Int?> = _error
+
+    fun load(city: AppCity, dayStartMillis: Long) {
+        viewModelScope.launch {
+            _loading.value = true
+            val result = repository.loadHourly(city, dayStartMillis)
+            _hours.value = result.getOrNull().orEmpty()
+            if (result.isFailure) _error.value = R.string.lab14_network_error
+            _loading.value = false
+        }
+    }
+
+    fun clearError() { _error.value = null }
 }

@@ -8,5 +8,25 @@ data class CityWeather(
     val temperature: Double,
     val description: String,
     val humidity: Int,
-    val windSpeed: Double
+    val windSpeed: Double,
+    val icon: String = ""
+)
+
+/** Сводный прогноз на день, агрегированный из 3-часовых интервалов OWM. */
+data class DailyForecast(
+    val dateMillis: Long,
+    val minTemp: Double,
+    val maxTemp: Double,
+    val description: String,
+    val icon: String
+)
+
+/** Один 3-часовой интервал подробного прогноза. */
+data class HourlyForecast(
+    val timeMillis: Long,
+    val temperature: Double,
+    val humidity: Int,
+    val windSpeed: Double,
+    val description: String,
+    val icon: String
 )
