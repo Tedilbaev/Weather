@@ -19,8 +19,11 @@ import java.util.Locale
 class AppHourlyForecastActivity : AppCompatActivity() {
     private val viewModel: AppHourlyViewModel by viewModels()
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(AppPreferences.withFontScale(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        AppPreferences.apply(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.app_activity_hourly_forecast)
 

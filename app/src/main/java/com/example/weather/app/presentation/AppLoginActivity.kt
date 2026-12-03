@@ -15,6 +15,10 @@ import com.example.weather.app.viewmodel.AppAuthViewModel
 class AppLoginActivity : AppCompatActivity() {
     private val viewModel: AppAuthViewModel by viewModels()
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(AppPreferences.withFontScale(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         AppPreferences.apply(this)
         super.onCreate(savedInstanceState)

@@ -88,12 +88,21 @@ class AppWeatherRepository(private val context: Context) {
         }
     }
 
-    /** Почасовой (3-часовой) прогноз для одного дня. */
+    /** Почасовой (3-часовой) прогноз для одного календарного дня (00:00–24:00 в локальном TZ). */
     suspend fun loadHourly(city: AppCity, dayStartMillis: Long): Result<List<HourlyForecast>> = withContext(Dispatchers.IO) {
         loadRawForecast(city).map { intervals ->
-            val dayEnd = dayStartMillis + 24 * 60 * 60 * 1000
+            // Нормализуем dayStartMillis к началу суток в системном часовом поясе.
+            val cal = java.util.Calendar.getInstance()
+            cal.timeInMillis = dayStartMillis
+            cal.set(java.util.Calendar.HOUR_OF_DAY, 0)
+            cal.set(java.util.Calendar.MINUTE, 0)
+            cal.set(java.util.Calendar.SECOND, 0)
+            cal.set(java.util.Calendar.MILLISECOND, 0)
+            val dayStart = cal.timeInMillis
+            val dayEnd = dayStart + 24 * 60 * 60 * 1000
+
             intervals
-                .filter { it.dt * 1000 >= dayStartMillis && it.dt * 1000 < dayEnd }
+                .filter { it.dt * 1000 >= dayStart && it.dt * 1000 < dayEnd }
                 .map {
                     HourlyForecast(
                         timeMillis = it.dt * 1000,

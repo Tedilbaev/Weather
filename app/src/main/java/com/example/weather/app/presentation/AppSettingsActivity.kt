@@ -1,57 +1,93 @@
 package com.example.weather.app.presentation
 
 import android.os.Bundle
-import android.widget.Button
-import androidx.appcompat.app.AlertDialog
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.content.edit
 import androidx.core.os.LocaleListCompat
 import com.example.weather.R
+import com.google.android.material.button.MaterialButtonToggleGroup
+import com.google.android.material.slider.Slider
 
 class AppSettingsActivity : AppCompatActivity() {
+
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(AppPreferences.withFontScale(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.app_activity_settings)
         title = getString(R.string.app_settings_title)
-        findViewById<Button>(R.id.btnSettingsTheme).setOnClickListener { chooseTheme() }
-        findViewById<Button>(R.id.btnSettingsLanguage).setOnClickListener { chooseLanguage() }
-        findViewById<Button>(R.id.btnSettingsUnits).setOnClickListener { chooseUnits() }
-    }
-    private fun chooseUnits() {
-        val items = arrayOf(
-            getString(R.string.app_temp_celsius) + " / " + getString(R.string.app_wind_ms),
-            getString(R.string.app_temp_fahrenheit) + " / " + getString(R.string.app_wind_mph)
+
+        // --- Тема (toggle вместо диалога) ---
+        val themeToggle = findViewById<MaterialButtonToggleGroup>(R.id.toggleTheme)
+        themeToggle.check(when (AppPreferences.themeMode(this)) {
+            AppCompatDelegate.MODE_NIGHT_NO -> R.id.btnThemeLight
+            AppCompatDelegate.MODE_NIGHT_YES -> R.id.btnThemeDark
+            else -> R.id.btnThemeSystem
+        })
+        themeToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            val mode = when (checkedId) {
+                R.id.btnThemeLight -> AppCompatDelegate.MODE_NIGHT_NO
+                R.id.btnThemeDark -> AppCompatDelegate.MODE_NIGHT_YES
+                else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+            }
+            AppPreferences.setThemeMode(this, mode)
+            AppCompatDelegate.setDefaultNightMode(mode)
+        }
+
+        // --- Язык (toggle вместо диалога) ---
+        val langToggle = findViewById<MaterialButtonToggleGroup>(R.id.toggleLanguage)
+        langToggle.check(if (AppPreferences.language(this) == "en") R.id.btnLangEn else R.id.btnLangRu)
+        langToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            val tag = if (checkedId == R.id.btnLangEn) "en" else "ru"
+            AppPreferences.setLanguage(this, tag)
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+        }
+
+        // --- Единицы измерения (toggle вместо диалога) ---
+        val unitsToggle = findViewById<MaterialButtonToggleGroup>(R.id.toggleUnits)
+        unitsToggle.check(
+            if (AppPreferences.temperatureUnit(this) == "fahrenheit") R.id.btnUnitsImperial
+            else R.id.btnUnitsMetric
         )
-        AlertDialog.Builder(this).setTitle(R.string.app_units_title).setItems(items) { _, index ->
-            if (index == 0) {
-                AppPreferences.setTemperatureUnit(this, "celsius")
-                AppPreferences.setWindSpeedUnit(this, "ms")
-            } else {
+        unitsToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            if (checkedId == R.id.btnUnitsImperial) {
                 AppPreferences.setTemperatureUnit(this, "fahrenheit")
                 AppPreferences.setWindSpeedUnit(this, "mph")
+            } else {
+                AppPreferences.setTemperatureUnit(this, "celsius")
+                AppPreferences.setWindSpeedUnit(this, "ms")
             }
-        }.show()
+        }
+
+        // --- Размер шрифта (slider) ---
+        val slider = findViewById<Slider>(R.id.sliderFontSize)
+        val valueLabel = findViewById<TextView>(R.id.tvFontSizeValue)
+        val currentSize = AppPreferences.fontSize(this)
+        slider.value = currentSize.toFloat()
+        valueLabel.text = sizeLabel(currentSize)
+
+        slider.addOnChangeListener { _, value, _ ->
+            val size = value.toInt()
+            AppPreferences.setFontSize(this, size)
+            valueLabel.text = sizeLabel(size)
+        }
+        slider.addOnSliderTouchListener(object : Slider.OnSliderTouchListener {
+            override fun onStartTrackingTouch(slider: Slider) {}
+            override fun onStopTrackingTouch(slider: Slider) {
+                recreate()
+            }
+        })
     }
-    private fun chooseTheme() {
-        val labels = arrayOf(getString(R.string.theme_light), getString(R.string.theme_dark), getString(R.string.theme_system))
-        AlertDialog.Builder(this).setTitle(R.string.dialog_choose_theme).setItems(labels) { _, index ->
-            val mode = when (index) { 0 -> AppCompatDelegate.MODE_NIGHT_NO; 1 -> AppCompatDelegate.MODE_NIGHT_YES; else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM }
-            getSharedPreferences(PREFS, MODE_PRIVATE).edit { putInt(KEY_THEME, mode) }
-            AppCompatDelegate.setDefaultNightMode(mode)
-        }.show()
-    }
-    private fun chooseLanguage() {
-        val labels = arrayOf("Русский", "English")
-        val tags = arrayOf("ru", "en")
-        AlertDialog.Builder(this).setTitle(R.string.dialog_choose_language).setItems(labels) { _, index ->
-            getSharedPreferences(PREFS, MODE_PRIVATE).edit { putString(KEY_LANGUAGE, tags[index]) }
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tags[index]))
-        }.show()
-    }
-    companion object {
-        private const val PREFS = "app_settings"
-        private const val KEY_THEME = "theme_mode"
-        private const val KEY_LANGUAGE = "language"
+
+    private fun sizeLabel(size: Int): String = when (size) {
+        0 -> getString(R.string.app_font_small)
+        2 -> getString(R.string.app_font_large)
+        else -> getString(R.string.app_font_normal)
     }
 }

@@ -28,6 +28,18 @@
     <string name="app_temp_fahrenheit">°F</string>
     <string name="app_wind_ms">m/s</string>
     <string name="app_wind_mph">mph</string>
+
+    <!-- Settings -->
+    <string name="app_settings_section_appearance">APPEARANCE</string>
+    <string name="app_settings_section_language">LANGUAGE</string>
+    <string name="app_settings_section_units">UNITS</string>
+    <string name="app_settings_section_display">DISPLAY</string>
+    <string name="app_units_metric">°C + m/s</string>
+    <string name="app_units_imperial">°F + mph</string>
+    <string name="app_font_size">Font size</string>
+    <string name="app_font_small">Small</string>
+    <string name="app_font_normal">Normal</string>
+    <string name="app_font_large">Large</string>
     <string name="map_city_not_found">City not found: %1$s</string>
 
     <string name="login_title">Login</string>

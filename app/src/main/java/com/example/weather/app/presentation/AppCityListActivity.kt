@@ -24,8 +24,14 @@ class AppCityListActivity : AppCompatActivity() {
     private lateinit var adapter: AppCityAdapter
     private var userId = -1L
 
+    private var savedFontScale = 1f
+
+    override fun attachBaseContext(newBase: android.content.Context) {
+        savedFontScale = AppPreferences.fontScale(newBase)
+        super.attachBaseContext(AppPreferences.withFontScale(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        AppPreferences.apply(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.app_activity_city_list)
         userId = intent.getLongExtra(EXTRA_USER_ID, -1L)
@@ -43,7 +49,15 @@ class AppCityListActivity : AppCompatActivity() {
         viewModel.message.observe(this) { if (!it.isNullOrBlank()) { Toast.makeText(this, it, Toast.LENGTH_LONG).show(); viewModel.clearMessage() } }
     }
 
-    override fun onResume() { super.onResume(); if (::viewModel.isInitialized) viewModel.refreshCities(true) }
+    override fun onResume() {
+        super.onResume()
+        // Если настройки шрифта изменились пока Activity была в фоне — пересоздать
+        if (AppPreferences.fontScale(this) != savedFontScale) {
+            recreate()
+            return
+        }
+        if (::viewModel.isInitialized) viewModel.refreshCities(true)
+    }
     private fun render() {
         adapter.submit(viewModel.cities.value.orEmpty(), viewModel.weather.value.orEmpty())
         findViewById<TextView>(R.id.tvAppEmpty).visibility = if (viewModel.cities.value.isNullOrEmpty()) View.VISIBLE else View.GONE

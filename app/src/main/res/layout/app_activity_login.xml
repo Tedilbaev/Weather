@@ -34,7 +34,7 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/hint_login"
                 android:layout_marginTop="@dimen/field_margin_top"
-                app:boxBackgroundMode="outline">
+                style="@style/Widget.Weather.TextInputLayout">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etAppLogin"
                     android:layout_width="match_parent"
@@ -49,7 +49,7 @@
                 android:hint="@string/hint_password"
                 android:layout_marginTop="@dimen/field_margin_top_small"
                 app:endIconMode="password_toggle"
-                app:boxBackgroundMode="outline">
+                style="@style/Widget.Weather.TextInputLayout">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etAppPassword"
                     android:layout_width="match_parent"
@@ -57,7 +57,7 @@
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <Button
+            <android.widget.Button
                 android:id="@+id/btnAppLogin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -66,7 +66,7 @@
                 android:textColor="@color/white"
                 android:background="@drawable/app_btn_blue" />
 
-            <Button
+            <android.widget.Button
                 android:id="@+id/btnAppRegister"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

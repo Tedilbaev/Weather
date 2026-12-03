@@ -8,7 +8,7 @@
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/app_cities_title" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/white" />
                 <Button android:id="@+id/btnAppSettings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menu_settings" android:textColor="@color/white" style="?android:attr/borderlessButtonStyle" />
             </LinearLayout>
-            <Button android:id="@+id/btnAppRefresh" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_refresh" android:textColor="@color/flag_blue" android:background="@drawable/app_btn_white" android:layout_marginTop="8dp" />
+            <android.widget.Button android:id="@+id/btnAppRefresh" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_refresh" android:textColor="@color/flag_blue" android:background="@drawable/app_btn_white" android:layout_marginTop="8dp" />
         </LinearLayout>
         <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
             <TextView android:id="@+id/tvAppEmpty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="32dp" android:text="@string/app_empty_cities" android:textColor="@color/app_text_muted" android:visibility="gone" />

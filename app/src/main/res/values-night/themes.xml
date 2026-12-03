@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Weather" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.Weather" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/app_page_background</item>
         <item name="colorPrimary">@color/flag_blue</item>
         <item name="colorPrimaryDark">@color/flag_blue_dark</item>
         <item name="colorAccent">@color/flag_red</item>
-        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorPrimary">@color/app_text</item>
         <item name="iconTintColor">@color/white</item>
+        <item name="colorButtonNormal">@android:color/transparent</item>
+        <item name="materialButtonStyle">@style/Widget.Weather.Button</item>
+    </style>
+
+    <style name="Widget.Weather.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:background">@null</item>
+        <item name="backgroundTint">@null</item>
     </style>
 </resources>

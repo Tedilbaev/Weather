@@ -13,6 +13,7 @@ composeBom = "2026.02.01"
 appcompat = "1.8.0"
 lifecycleRuntimeKtxVersion = "2.7.0"
 mapsMobile = "4.45.0-navikit"
+protobufJavalite = "4.36.2"
 recyclerview = "1.4.0"
 fragment = "1.9.1"
 material = "1.14.0"
@@ -42,6 +43,7 @@ androidx-compose-material3 = { group = "androidx.compose.material3", name = "mat
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 google-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 maps-mobile = { module = "com.yandex.android:maps.mobile", version.ref = "mapsMobile" }
+protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protobufJavalite" }
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 androidx-junit-ktx = { group = "androidx.test.ext", name = "junit-ktx", version.ref = "junitKtx" }
 

@@ -22,8 +22,12 @@ class AppWeatherDetailActivity : AppCompatActivity() {
     private val viewModel: AppWeatherDetailViewModel by viewModels()
     private lateinit var city: AppCity
     private var userId = -1L
+
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(AppPreferences.withFontScale(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        AppPreferences.apply(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.app_activity_weather_detail)
         city = AppCity(intent.getLongExtra(EXTRA_CITY_ID, 0), intent.getStringExtra(EXTRA_CITY_NAME).orEmpty(), intent.getStringExtra(EXTRA_CITY_NOTE).orEmpty())

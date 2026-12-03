@@ -27,6 +27,18 @@
     <string name="app_temp_fahrenheit">°F</string>
     <string name="app_wind_ms">м/с</string>
     <string name="app_wind_mph">миль/ч</string>
+
+    <!-- Настройки -->
+    <string name="app_settings_section_appearance">ОФОРМЛЕНИЕ</string>
+    <string name="app_settings_section_language">ЯЗЫК</string>
+    <string name="app_settings_section_units">ЕДИНИЦЫ ИЗМЕРЕНИЯ</string>
+    <string name="app_settings_section_display">ОТОБРАЖЕНИЕ</string>
+    <string name="app_units_metric">°C + м/с</string>
+    <string name="app_units_imperial">°F + миль/ч</string>
+    <string name="app_font_size">Размер шрифта</string>
+    <string name="app_font_small">Мелкий</string>
+    <string name="app_font_normal">Обычный</string>
+    <string name="app_font_large">Крупный</string>
     <string name="map_city_not_found">Город не найден: %1$s</string>
 
     <string name="login_title">Вход</string>

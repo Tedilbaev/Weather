@@ -90,6 +90,10 @@ dependencies {
     implementation(libs.converter.gson)
     implementation(libs.androidx.lifecycle.runtime.ktx.v270)
     implementation(libs.maps.mobile)
+
+    // Fix protobuf Unsafe warnings from transitive MapKit dependency
+    implementation(libs.protobuf.javalite)
+
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
